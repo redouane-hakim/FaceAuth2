@@ -1,4 +1,4 @@
-# Face Authentication Starter — Option 2 (Two-step flow)
+# Face Authentication 
 
 This version uses the exact flow you described:
 
@@ -67,6 +67,8 @@ face-auth-option2/
         authorization_service.py
         detection_service.py
         image_decoder.py
+        engines/
+           deep-face_engine.py
       main.py
 ```
 
@@ -183,66 +185,4 @@ Open:
 http://localhost:5173
 ```
 
----
 
-## Where to plug in your Python code
-
-### Detection stage
-Edit:
-
-```text
-backend/app/services/detection_service.py
-```
-
-Put your **face / person detection** code there.
-Return the target coordinates in this format:
-
-```python
-{
-    "target_id": "target-1",
-    "bbox": {
-        "x": left,
-        "y": top,
-        "width": right - left,
-        "height": bottom - top,
-    },
-    "tracking_state": "tracking",
-    "label": "Target acquired",
-}
-```
-
-### Authorization stage
-Edit:
-
-```text
-backend/app/services/authorization_service.py
-```
-
-Put your **face recognition / auth decision** code there.
-Return:
-- `authorized: True` or `False`
-- `message`
-- `person`
-- `confidence`
-
----
-
-## Important note about the current mock backend
-
-The demo backend intentionally waits a little during `/authorize` so you can see the loading animation.
-
-It also alternates between **authorized** and **denied** based on the current second, only so you can test both the green and red states.
-Replace that with your real logic.
-
----
-
-## Recommended integration with your current Python code
-
-Use your existing pipeline like this:
-
-- keep detection logic in `detection_service.py`
-- keep recognition / identity matching in `authorization_service.py`
-- detection returns only coordinates and target id
-- authorization returns only the final allow / deny result
-
-That separation keeps the frontend clean and matches your requested UX exactly.
